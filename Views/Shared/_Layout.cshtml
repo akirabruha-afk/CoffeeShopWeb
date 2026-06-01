@@ -1,0 +1,52 @@
+@using Microsoft.AspNetCore.Http
+@using CoffeeShopWeb.Extensions
+@using CoffeeShopWeb.Models
+@inject IHttpContextAccessor HttpContextAccessor
+
+@{
+    var cart = HttpContextAccessor.HttpContext?.Session.Get<List<CartItem>>("Cart") ?? new List<CartItem>();
+    var cartCount = cart.Sum(c => c.Quantity);
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Artisan Coffee Shop</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <nav class="navbar">
+        <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">
+            ☕ Wendell's Coffee
+        </a>
+        <ul class="nav-links">
+            <li><a asp-area="" asp-controller="Home" asp-action="Index">Home</a></li>
+            <li><a asp-area="" asp-controller="Menu" asp-action="Index">Menu</a></li>
+            <li>
+                <a asp-area="" asp-controller="Cart" asp-action="Index" class="btn btn-primary" style="padding: 0.5rem 1rem;">
+                    🛒 Cart 
+                    @if(cartCount > 0)
+                    {
+                        <span class="badge" style="background: white; color: var(--primary); margin-left: 0.5rem;">@cartCount</span>
+                    }
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 - Wendell Coffee Shop. Crafted with passion.</p>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

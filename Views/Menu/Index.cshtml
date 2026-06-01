@@ -1,0 +1,36 @@
+@model IEnumerable<CoffeeShopWeb.Models.MenuItem>
+
+@{
+    ViewData["Title"] = "Our Menu";
+}
+
+<div class="container menu-section">
+    <div class="text-center">
+        <h2>Our Menu</h2>
+        <p style="color: var(--text-muted); font-size: 1.1rem; max-width: 600px; margin: 0 auto;">
+            From perfectly pulled espresso shots to freshly baked pastries, discover your new favorite today.
+        </p>
+    </div>
+
+    <div class="menu-grid">
+        @foreach (var item in Model)
+        {
+            <div class="menu-card">
+                <img src="@item.ImageUrl" alt="@item.Name" class="menu-card-img" />
+                <div class="menu-card-content">
+                    <div class="menu-card-header">
+                        <div class="menu-card-title">@item.Name</div>
+                        <div class="menu-card-price">$@item.Price.ToString("0.00")</div>
+                    </div>
+                    <div class="menu-card-desc">
+                        @item.Description
+                    </div>
+                    <form asp-controller="Cart" asp-action="AddToCart" method="post" style="margin-top: auto;">
+                        <input type="hidden" name="id" value="@item.Id" />
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Add to Cart</button>
+                    </form>
+                </div>
+            </div>
+        }
+    </div>
+</div>

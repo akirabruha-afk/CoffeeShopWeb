@@ -1,0 +1,26 @@
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Awaken Your Senses With Every Sip.</h1>
+        <p>Experience artisanal coffee roasted to perfection, crafted by master baristas who care about the details as much as you do.</p>
+        <div class="flex gap-1">
+            <a asp-controller="Menu" asp-action="Index" class="btn btn-primary">Explore Our Menu</a>
+            <a href="#about" class="btn btn-outline">Our Story</a>
+        </div>
+    </div>
+    <div class="hero-image-container">
+        <img src="~/images/hero.png" alt="Artisan Coffee pouring" class="hero-image" />
+    </div>
+</section>
+
+<section id="about" class="container mt-2 mb-2 text-center" style="padding: 4rem 2rem;">
+    <h2>Crafted with Passion</h2>
+    <p style="max-width: 700px; margin: 0 auto; color: var(--text-muted); font-size: 1.1rem;">
+        We source our beans from sustainable farms around the globe and roast them in-house daily. 
+        Whether you need a quick morning espresso or a slow afternoon pour-over, our baristas are here 
+        to serve the perfect cup, just for you.
+    </p>
+</section>
